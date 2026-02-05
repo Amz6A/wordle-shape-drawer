@@ -92,7 +92,7 @@
   text-align: center;
 }
 .footer-text a {
-  color: #e7e7e7;
+  color: #999;
   text-decoration: none;
 }
 
@@ -210,21 +210,41 @@ function getBaseWord() {
 }
 
 function matchesWordleRules(word, base, row) {
-  // Green
-  for (let i = 0; i < 5; i++)
-    if (row[i] === 2 && word[i] !== base[i]) return false;
+  // Build available letter pool from base word
+  const pool = {};
+  for (const c of base) {
+    pool[c] = (pool[c] || 0) + 1;
+  }
 
-  // Yellow
+  // First pass: GREENS (must consume first)
   for (let i = 0; i < 5; i++) {
-    if (row[i] === 1) {
-      const l = base[i];
-      if (word[i] === l || !word.includes(l)) return false;
+    if (row[i] === 2) {
+      if (word[i] !== base[i]) return false;
+
+      pool[word[i]]--;
+      if (pool[word[i]] < 0) return false;
     }
   }
 
-  // Gray
-  for (let i = 0; i < 5; i++)
-    if (row[i] === 0 && word.includes(base[i])) return false;
+  // Second pass: YELLOWS
+  for (let i = 0; i < 5; i++) {
+    if (row[i] === 1) {
+      const w = word[i];
+      const b = base[i];
+
+      if (w === b) return false;        // cannot be same position
+      if (!pool[w]) return false;       // no unused instance left
+
+      pool[w]--;
+    }
+  }
+
+  // Third pass: GRAYS
+  for (let i = 0; i < 5; i++) {
+    if (row[i] === 0) {
+      if (word[i] === base[i]) return false;
+    }
+  }
 
   return true;
 }
