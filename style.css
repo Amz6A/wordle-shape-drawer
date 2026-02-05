@@ -1,0 +1,96 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+  }
+
+  #app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #grid {
+    margin-top: 12px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 30px auto 30px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .rowGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 42px);
+    gap: 6px;
+  }
+
+  .cell {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    user-select: none;
+    border-radius: 4px;
+    transition: transform 0.15s ease;
+  }
+
+  .cell:not(:empty) {
+    transform: scale(1.05);
+  }
+
+  .gray   { background: #777;     color: white; }
+  .yellow { background: #c9b458;  color: white; }
+  .green  { background: #6aaa64;  color: white; }
+
+  .arrow {
+    cursor: pointer;
+    font-size: 22px;
+    text-align: center;
+    user-select: none;
+    opacity: 0.35;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .arrow.enabled {
+    opacity: 1;
+  }
+
+  .arrow.enabled:hover {
+    transform: scale(1.2);
+  }
+
+  input, button {
+    margin: 4px;
+    padding: 6px 10px;
+  }
+  .subtitle {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-top: -6px;   /* pulls it closer to h2 */
+  margin-bottom: 10px;
+}
+  .footer-text {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: #777;
+  text-align: center;
+}
+.footer-text a {
+  color: #999;
+  text-decoration: none;
+}
+
+.footer-text a:hover {
+  text-decoration: underline;
+  color: #538d4e;
+}
