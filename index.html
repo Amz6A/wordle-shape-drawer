@@ -210,39 +210,54 @@ function getBaseWord() {
 }
 
 function matchesWordleRules(word, base, row) {
-  // Build available letter pool from base word
-  const pool = {};
+  // Count letters in base word
+  const baseCount = {};
   for (const c of base) {
-    pool[c] = (pool[c] || 0) + 1;
+    baseCount[c] = (baseCount[c] || 0) + 1;
   }
 
-  // First pass: GREENS (must consume first)
+  // Track how many times we consume letters
+  const used = {};
+
+  // ---- PASS 1: GREENS ----
   for (let i = 0; i < 5; i++) {
     if (row[i] === 2) {
       if (word[i] !== base[i]) return false;
 
-      pool[word[i]]--;
-      if (pool[word[i]] < 0) return false;
+      const l = word[i];
+      used[l] = (used[l] || 0) + 1;
+      if (used[l] > baseCount[l]) return false;
     }
   }
 
-  // Second pass: YELLOWS
+  // ---- PASS 2: YELLOWS ----
   for (let i = 0; i < 5; i++) {
     if (row[i] === 1) {
-      const w = word[i];
-      const b = base[i];
+      const l = word[i];
 
-      if (w === b) return false;        // cannot be same position
-      if (!pool[w]) return false;       // no unused instance left
+      // must exist in base word
+      if (!baseCount[l]) return false;
 
-      pool[w]--;
+      // must not be same position
+      if (l === base[i]) return false;
+
+      used[l] = (used[l] || 0) + 1;
+      if (used[l] > baseCount[l]) return false;
     }
   }
 
-  // Third pass: GRAYS
+  // ---- PASS 3: GRAYS ----
   for (let i = 0; i < 5; i++) {
     if (row[i] === 0) {
-      if (word[i] === base[i]) return false;
+      const l = word[i];
+
+      // cannot match base letter in same position
+      if (l === base[i]) return false;
+
+      // if letter exists in base, it must already be fully used
+      if (baseCount[l] && (used[l] || 0) < baseCount[l]) {
+        return false;
+      }
     }
   }
 
